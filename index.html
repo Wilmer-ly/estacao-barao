@@ -10,173 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<style>
-:root{
-  --fundo:#141210; --fundo2:#1D1915; --cartao:#25201B; --linha:rgba(240,169,43,.22);
-  --ouro:#F0A92B; --ouro-escuro:#C9861A; --creme:#F6EFE4; --suave:#BDB2A3; --vermelho:#B3261E; --zap:#25D366;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Poppins,system-ui,sans-serif;background:var(--fundo);color:var(--creme);line-height:1.6;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-.box{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.05}
-h2{font-size:clamp(2.2rem,5vw,3.2rem)}
-.chapeu{display:inline-block;color:var(--ouro);font-weight:600;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
-.secao{padding:80px 0}
-.centro{text-align:center}
-.sub{color:var(--suave);max-width:620px}
-.centro .sub{margin:10px auto 0}
-
-/* botões */
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .2s, background .2s, box-shadow .2s;border:2px solid transparent;cursor:pointer}
-.btn:hover{transform:translateY(-2px)}
-.btn-zap{background:var(--zap);color:#08250f;box-shadow:0 8px 24px rgba(37,211,102,.25)}
-.btn-ouro{background:var(--ouro);color:#1a1206}
-.btn-linha{border-color:rgba(246,239,228,.5);color:var(--creme)}
-.btn-linha:hover{border-color:var(--ouro);color:var(--ouro)}
-
-/* topo */
-.topbar{background:#0C0B09;font-size:.82rem;color:var(--suave);padding:8px 0}
-.topbar .box{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.topbar i{color:var(--ouro);margin-right:6px}
-header{position:sticky;top:0;z-index:50;background:rgba(20,18,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
-header .box{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;flex-direction:column;line-height:1}
-.logo b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.9rem;letter-spacing:.06em;color:var(--creme)}
-.logo small{color:var(--ouro);font-size:.62rem;letter-spacing:.32em;font-weight:600;margin-top:2px}
-nav ul{display:flex;gap:26px;list-style:none;align-items:center}
-nav a{font-size:.92rem;font-weight:500;color:var(--suave);transition:color .2s}
-nav a:hover{color:var(--ouro)}
-nav .btn{color:#1a1206;padding:10px 18px}
-.burger{display:none;background:none;border:1px solid var(--linha);color:var(--creme);width:46px;height:42px;border-radius:10px;font-size:1.4rem;cursor:pointer}
-
-/* hero */
-.hero{position:relative;padding:56px 0 64px;overflow:hidden;background:
-  radial-gradient(800px 400px at 85% 20%, rgba(240,169,43,.14), transparent 60%),
-  radial-gradient(600px 300px at 0% 100%, rgba(179,38,30,.16), transparent 60%), var(--fundo)}
-.hero .box{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.selo{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linha);background:rgba(240,169,43,.08);color:var(--ouro);padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:600}
-.hero h1{font-size:clamp(3rem,7vw,5.2rem);margin:16px 0 14px}
-.hero h1 span{color:var(--ouro)}
-.hero p.lead{color:var(--suave);font-size:1.08rem;max-width:520px}
-.acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.mini{display:flex;gap:22px;margin-top:28px;color:var(--suave);font-size:.88rem;flex-wrap:wrap}
-.mini i{color:var(--ouro);margin-right:6px}
-
-/* vitrine de fotos (alternando) */
-.vitrine{position:relative;width:100%;max-width:360px;aspect-ratio:4/5;margin-left:auto;border-radius:22px;overflow:hidden;border:1px solid var(--linha);box-shadow:0 30px 60px rgba(0,0,0,.5);background:#000}
-.foto{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-.foto.ativo{opacity:1}
-.foto .borrao{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(22px) brightness(.5)}
-.foto img{position:relative;width:100%;height:100%;object-fit:contain;transform:scale(1.06);transition:transform 6.5s ease-out}
-.foto.ativo img{transform:scale(1)}
-.legenda{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:.86rem;font-weight:500}
-.legenda i{color:var(--ouro);margin-right:6px}
-.pontos{position:absolute;top:14px;right:14px;display:flex;gap:6px;z-index:2}
-.pontos button{width:22px;height:5px;border-radius:5px;border:0;background:rgba(255,255,255,.4);cursor:pointer;transition:background .3s,width .3s}
-.pontos button.ativo{background:var(--ouro);width:32px}
-
-/* horários */
-.horarios{background:var(--fundo2);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
-.horarios .box{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.hora{padding:26px 18px;text-align:center;border-right:1px solid var(--linha)}
-.hora:last-child{border-right:0}
-.hora i{font-size:1.5rem;color:var(--ouro)}
-.hora b{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin:6px 0 2px;font-weight:600}
-.hora span{font-weight:600}
-.hora small{display:block;color:var(--suave);font-size:.78rem}
-
-/* destaques */
-.grade3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
-.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:20px;overflow:hidden;transition:transform .25s,border-color .25s}
-.cartao:hover{transform:translateY(-4px);border-color:rgba(240,169,43,.5)}
-.cartao{display:flex;align-items:center;gap:16px;padding:14px;text-align:left}
-.cartao .img{flex:0 0 112px;width:112px;height:112px;border-radius:14px;background-size:cover;background-position:center;border:1px solid var(--linha)}
-.cartao .txt{padding:0}
-.cartao h3{font-size:1.5rem;margin-bottom:4px}
-.cartao p{color:var(--suave);font-size:.88rem;line-height:1.5}
-
-/* dois lados */
-.lados{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.moldura{border-radius:22px;overflow:hidden;border:1px solid var(--linha);position:relative;background:#000;max-width:320px;justify-self:center}
-.moldura img{width:100%;height:auto}
-.marca{position:absolute;left:14px;top:14px;background:var(--vermelho);color:#fff;font-weight:600;font-size:.78rem;padding:6px 12px;border-radius:999px;letter-spacing:.04em}
-.lista{list-style:none;margin:22px 0 28px;display:grid;gap:12px}
-.lista li{display:flex;gap:12px;color:var(--suave)}
-.lista i{color:var(--ouro);font-size:1.1rem;margin-top:2px}
-
-/* faixa música */
-.musica{background:linear-gradient(120deg,#2A1410,#1A1310 55%,#2B200F);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
-.musica .box{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.musica h2 i{color:var(--ouro);font-size:.8em;margin-right:10px}
-
-/* depoimentos */
-.depo{background:var(--cartao);border:1px solid var(--linha);border-radius:20px;padding:26px;position:relative}
-.depo .aspas{font-family:"Bebas Neue";font-size:4rem;color:var(--ouro);line-height:.6;display:block;height:26px}
-.depo p{color:var(--creme);font-size:.98rem}
-.depo b{display:block;margin-top:14px;color:var(--suave);font-weight:500;font-size:.88rem}
-.estrelas{color:var(--ouro);font-size:.85rem;letter-spacing:2px}
-
-/* contato */
-.contato .lados{align-items:stretch}
-.info{display:grid;gap:16px;margin-top:24px}
-.item{display:flex;gap:14px;align-items:flex-start;background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:16px 18px}
-.item i{font-size:1.3rem;color:var(--ouro);margin-top:2px}
-.item b{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);font-weight:600}
-.mapa{border-radius:22px;overflow:hidden;border:1px solid var(--linha);min-height:360px}
-.mapa iframe{width:100%;height:100%;min-height:360px;border:0;filter:grayscale(.3) contrast(1.05)}
-
-footer{background:#0C0B09;padding:34px 0;color:var(--suave);font-size:.85rem;border-top:1px solid var(--linha)}
-footer .box{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-footer .redes{display:flex;gap:14px;font-size:1.3rem}
-footer .redes a:hover{color:var(--ouro)}
-.prototipo{color:#8a8173;font-size:.78rem}
-
-.flutuante{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--zap);color:#fff;display:grid;place-items:center;font-size:1.9rem;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s}
-.flutuante:hover{transform:scale(1.08)}
-
-.surge{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
-.surge.visivel{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){
-  .surge{opacity:1;transform:none;transition:none}
-  .foto img,.foto{transition:none}
-  html{scroll-behavior:auto}
-}
-
-/* celular */
-@media (max-width:991.98px){
-  .burger{display:block}
-  nav{position:absolute;top:72px;left:0;right:0;background:var(--fundo);border-bottom:1px solid var(--linha);display:none}
-  nav.aberto{display:block}
-  nav ul{flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px}
-  nav li a{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-  nav li:last-child a{border:0;margin-top:12px;justify-content:center}
-  .hero{padding:36px 0 48px;text-align:center}
-  .hero .box{grid-template-columns:1fr;gap:30px}
-  .hero p.lead{margin:0 auto}
-  .acoes,.mini{justify-content:center}
-  .hero .box{gap:22px}
-  .vitrine{margin:0 auto;max-width:290px;aspect-ratio:1/1;order:-1}
-  .hero h1{font-size:2.9rem;margin:12px 0 10px}
-  .mini{margin-top:20px}
-  .horarios .box{grid-template-columns:1fr 1fr}
-  .hora:nth-child(2){border-right:0}
-  .hora:nth-child(-n+2){border-bottom:1px solid var(--linha)}
-  .grade3{grid-template-columns:1fr}
-  .cartao .img{flex-basis:96px;width:96px;height:96px}
-  .moldura{max-width:280px}
-  .lados{grid-template-columns:1fr;gap:34px}
-  .moldura{margin:0 auto}
-  .secao{padding:60px 0}
-  .musica .box{justify-content:center;text-align:center}
-}
-@media (max-width:420px){
-  .topbar .box{justify-content:center}
-  .topbar .end{display:none}
-}
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 
@@ -189,11 +23,12 @@ footer .redes a:hover{color:var(--ouro)}
 
 <header>
   <div class="box">
-    <a href="#inicio" class="logo"><b>ESTAÇÃO BARÃO</b><small>BAR E RESTAURANTE</small></a>
+    <a href="index.html" class="logo"><img src="img/logo-claro.png" alt="Estação Barão bar"></a>
     <button class="burger" aria-label="Abrir menu" aria-expanded="false"><i class="bi bi-list"></i></button>
     <nav>
       <ul>
-        <li><a href="#casa">A casa</a></li>
+        <li><a class="atual" href="index.html">Início</a></li>
+        <li><a href="o-bar.html">O bar</a></li>
         <li><a href="#cardapio">Cardápio</a></li>
         <li><a href="#aniversario">Aniversários</a></li>
         <li><a href="#contato">Contato</a></li>
@@ -203,51 +38,56 @@ footer .redes a:hover{color:var(--ouro)}
   </div>
 </header>
 
-<section class="hero" id="inicio">
-  <div class="box">
-    <div>
-      <span class="selo"><i class="bi bi-geo-alt-fill"></i>Barão Geraldo · há 17 anos</span>
-      <h1>Onde os encontros <span>viram história</span></h1>
-      <p class="lead">Chopp geladíssimo, a coxinha mais pedida de Barão, porções pra dividir e música ao vivo com artistas da região.</p>
-      <div class="acoes">
-        <a class="btn btn-zap" href="https://wa.me/5519991091080?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20no%20Esta%C3%A7%C3%A3o%20Bar%C3%A3o."><i class="bi bi-whatsapp"></i>Reservar pelo WhatsApp</a>
-        <a class="btn btn-linha" href="#cardapio">Ver o que tem</a>
-      </div>
-      <div class="mini">
-        <span><i class="bi bi-cup-straw"></i>Chopp Brahma</span>
-        <span><i class="bi bi-music-note-beamed"></i>Música ao vivo</span>
-        <span><i class="bi bi-bicycle"></i>Delivery</span>
-      </div>
+<section class="abertura" id="inicio">
+  <div class="box centro">
+    <img class="logo-grande" src="img/logo-claro.png" alt="Estação Barão bar">
+    <p class="frase">Onde os encontros <span>viram história</span></p>
+    <p class="sub">Chopp geladíssimo, a coxinha mais pedida de Barão, porções pra dividir e música ao vivo com artistas da região.</p>
+    <div class="acoes">
+      <a class="btn btn-zap" href="https://wa.me/5519991091080?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20no%20Esta%C3%A7%C3%A3o%20Bar%C3%A3o."><i class="bi bi-whatsapp"></i>Reservar pelo WhatsApp</a>
+      <a class="btn btn-linha" href="o-bar.html">Conheça a nossa história</a>
     </div>
 
-    <div class="vitrine" aria-label="Fotos do Estação Barão">
-      <div class="pontos">
-        <button class="ativo" aria-label="Foto 1"></button>
-        <button aria-label="Foto 2"></button>
-        <button aria-label="Foto 3"></button>
-        <button aria-label="Foto 4"></button>
-      </div>
+    <div class="slider" aria-label="Fotos do Estação Barão">
+      <button class="seta esq" aria-label="Foto anterior"><i class="bi bi-chevron-left"></i></button>
+      <button class="seta dir" aria-label="Próxima foto"><i class="bi bi-chevron-right"></i></button>
       <figure class="foto ativo">
-        <div class="borrao" style="background-image:url(img/coxinhas.png)"></div>
-        <img src="img/coxinhas.png" alt="Coxinhas do Estação Barão com chopp">
-        <figcaption class="legenda"><i class="bi bi-star-fill"></i>A coxinha que fez fama</figcaption>
+        <div class="borrao" style="background-image:url(img/rua-noite.png)"></div>
+        <img src="img/rua-noite.png" alt="Rua lotada em frente ao Estação Barão à noite">
+        <figcaption class="legenda"><i class="bi bi-moon-stars-fill"></i>Noite de casa cheia em Barão<small>Foto: Noite em Foco</small></figcaption>
+      </figure>
+      <figure class="foto">
+        <div class="borrao" style="background-image:url(img/rua-unicamp.png)"></div>
+        <img src="img/rua-unicamp.png" alt="Amigos brindando com chopp na calçada do Estação Barão">
+        <figcaption class="legenda"><i class="bi bi-cup-straw"></i>O brinde depois da aula, do trabalho, de tudo</figcaption>
       </figure>
       <figure class="foto">
         <div class="borrao" style="background-image:url(img/fachada.png)"></div>
         <img src="img/fachada.png" alt="Fachada do Estação Barão à noite com mesas na calçada">
-        <figcaption class="legenda"><i class="bi bi-moon-stars-fill"></i>Mesa na calçada, noite em Barão</figcaption>
+        <figcaption class="legenda"><i class="bi bi-shop"></i>Mesa na calçada, do jeito que Barão gosta</figcaption>
+      </figure>
+      <figure class="foto">
+        <div class="borrao" style="background-image:url(img/coxinhas.png)"></div>
+        <img src="img/coxinhas.png" alt="Coxinhas do Estação Barão">
+        <figcaption class="legenda"><i class="bi bi-star-fill"></i>A coxinha que fez fama</figcaption>
+      </figure>
+      <figure class="foto">
+        <div class="borrao" style="background-image:url(img/porcoes.png)"></div>
+        <img src="img/porcoes.png" alt="Tábua de porções com linguiça, frango e carne">
+        <figcaption class="legenda"><i class="bi bi-fire"></i>Porções pra dividir com a mesa</figcaption>
+      </figure>
+      <figure class="foto">
+        <div class="borrao" style="background-image:url(img/chopp.png)"></div>
+        <img src="img/chopp.png" alt="Chopp Brahma sendo tirado na chopeira">
+        <figcaption class="legenda"><i class="bi bi-snow"></i>Chopp Brahma geladíssimo</figcaption>
       </figure>
       <figure class="foto">
         <div class="borrao" style="background-image:url(img/comida-di-buteco.png)"></div>
         <img src="img/comida-di-buteco.png" alt="Equipe do Estação Barão no Comida di Buteco">
         <figcaption class="legenda"><i class="bi bi-trophy-fill"></i>No Comida di Buteco</figcaption>
       </figure>
-      <figure class="foto">
-        <div class="borrao" style="background-image:url(img/equipe-natal.png)"></div>
-        <img src="img/equipe-natal.png" alt="Equipe do Estação Barão no Natal">
-        <figcaption class="legenda"><i class="bi bi-people-fill"></i>A equipe que te recebe</figcaption>
-      </figure>
     </div>
+    <div class="pontos"></div>
   </div>
 </section>
 
@@ -267,26 +107,26 @@ footer .redes a:hover{color:var(--ouro)}
     <p class="sub">Quem vem uma vez volta pela coxinha. E fica pelo resto.</p>
     <div class="grade3">
       <article class="cartao surge">
-        <div class="img" style="background-image:url(img/coxinhas.png)"></div>
-        <div class="txt"><h3>Coxinhas</h3><p>Vários sabores, massa crocante e recheio generoso. Tem cliente que jura que é a melhor do mundo.</p></div>
+        <div class="img" style="background-image:url(img/coxinhas.png)" role="img" aria-label="Coxinhas"></div>
+        <div><h3>Coxinhas</h3><p>Vários sabores, massa crocante e recheio generoso. Tem cliente que jura que é a melhor do mundo.</p></div>
       </article>
       <article class="cartao surge">
-        <div class="img" style="background-image:url(img/porcoes.png)" role="img" aria-label="Tábua de porções com linguiça, frango e carne"></div>
-        <div class="txt"><h3>Porções e lanches</h3><p>Porções pra dividir com a mesa e os lanches Boquinha de Anjo, que combinam com tudo.</p></div>
+        <div class="img" style="background-image:url(img/porcoes.png)" role="img" aria-label="Tábua de porções"></div>
+        <div><h3>Porções e lanches</h3><p>Porções pra dividir com a mesa e os lanches Boquinha de Anjo, que combinam com tudo.</p></div>
       </article>
       <article class="cartao surge">
-        <div class="img" style="background-image:url(img/chopp.png);background-position:center 35%" role="img" aria-label="Copo de Chopp Brahma sendo tirado na chopeira"></div>
-        <div class="txt"><h3>Chopp Brahma</h3><p>Tirado na hora e geladíssimo. Se a cerveja não estiver gelada, não é o Estação.</p></div>
+        <div class="img" style="background-image:url(img/chopp.png);background-position:center 35%" role="img" aria-label="Chopp Brahma"></div>
+        <div><h3>Chopp Brahma</h3><p>Tirado na hora e geladíssimo. Se a cerveja não estiver gelada, não é o Estação.</p></div>
       </article>
     </div>
-    <div class="acoes" style="justify-content:center;margin-top:34px">
+    <div class="acoes">
       <a class="btn btn-zap" href="https://wa.me/5519991091080?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20de%20delivery."><i class="bi bi-bicycle"></i>Pedir delivery</a>
     </div>
   </div>
 </section>
 
 <section class="musica">
-  <div class="box secao" style="padding:46px 20px">
+  <div class="box">
     <div>
       <span class="chapeu">Toda semana</span>
       <h2><i class="bi bi-music-note-beamed"></i>Música ao vivo</h2>
@@ -304,13 +144,13 @@ footer .redes a:hover{color:var(--ouro)}
     <div class="surge">
       <span class="chapeu">A casa</span>
       <h2>Clima boêmio no coração de Barão Geraldo</h2>
-      <p class="sub" style="margin-top:12px">Decoração aconchegante, mesas na calçada e aquele movimento de fim de semana que todo mundo conhece. Já participamos do Comida di Buteco e seguimos com a mesma receita: comida boa, chopp gelado e gente feliz.</p>
+      <p class="sub" style="margin-top:12px">Desde 1953 esse endereço reúne gente: já foi clube, já foi cinema e hoje é o Estação. Mesas na calçada, movimento de fim de semana e a mesma receita de sempre: comida boa, chopp gelado e gente feliz.</p>
       <ul class="lista">
         <li><i class="bi bi-check-circle-fill"></i>Almoço de segunda a sexta</li>
         <li><i class="bi bi-check-circle-fill"></i>Bar todos os dias a partir das 16h</li>
         <li><i class="bi bi-check-circle-fill"></i>Jogos de futebol no telão</li>
       </ul>
-      <a class="btn btn-zap" href="https://wa.me/5519991091080?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20no%20Esta%C3%A7%C3%A3o%20Bar%C3%A3o."><i class="bi bi-whatsapp"></i>Reservar mesa</a>
+      <a class="btn btn-linha" href="o-bar.html"><i class="bi bi-clock-history"></i>Ler a história completa</a>
     </div>
   </div>
 </section>
@@ -338,7 +178,7 @@ footer .redes a:hover{color:var(--ouro)}
   <div class="box centro">
     <span class="chapeu">Quem já veio</span>
     <h2>O que falam da gente</h2>
-    <div class="grade3" style="text-align:left">
+    <div class="grade3">
       <div class="depo surge"><span class="aspas">“</span><p>Melhor coxinha do mundo! Comi também uma porção maravilhosa de frango, mas nada supera aquela coxinha.</p><b>Edva <span class="estrelas">★★★★★</span></b></div>
       <div class="depo surge"><span class="aspas">“</span><p>Samba da melhor qualidade, cerveja estupidamente gelada, gente bonita. Nota mil.</p><b>Fátima <span class="estrelas">★★★★★</span></b></div>
       <div class="depo surge"><span class="aspas">“</span><p>Cerveja geladíssima e petiscos maravilhosos. O melhor bar de Barão Geraldo, Campinas e região.</p><b>Kauana <span class="estrelas">★★★★★</span></b></div>
@@ -378,28 +218,6 @@ footer .redes a:hover{color:var(--ouro)}
 
 <a class="flutuante" href="https://wa.me/5519991091080?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Esta%C3%A7%C3%A3o%20Bar%C3%A3o." aria-label="Falar no WhatsApp"><i class="bi bi-whatsapp"></i></a>
 
-<script>
-// menu do celular
-(function(){
-  var b=document.querySelector('.burger'), n=document.querySelector('nav');
-  b.addEventListener('click',function(){ var a=n.classList.toggle('aberto'); b.setAttribute('aria-expanded',a); });
-  n.querySelectorAll('a').forEach(function(l){ l.addEventListener('click',function(){ n.classList.remove('aberto'); b.setAttribute('aria-expanded',false); }); });
-})();
-// fotos alternando
-(function(){
-  var fotos=document.querySelectorAll('.foto'), pontos=document.querySelectorAll('.pontos button'), atual=0, timer;
-  function mostrar(i){ fotos[atual].classList.remove('ativo'); pontos[atual].classList.remove('ativo'); atual=i; fotos[atual].classList.add('ativo'); pontos[atual].classList.add('ativo'); }
-  function iniciar(){ clearInterval(timer); timer=setInterval(function(){ mostrar((atual+1)%fotos.length); },5000); }
-  pontos.forEach(function(p,i){ p.addEventListener('click',function(){ mostrar(i); iniciar(); }); });
-  iniciar();
-})();
-// aparecer ao rolar
-(function(){
-  var els=document.querySelectorAll('.surge');
-  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('visivel')}); return; }
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visivel'); io.unobserve(e.target); } }); },{threshold:.15});
-  els.forEach(function(e){ io.observe(e); });
-})();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
